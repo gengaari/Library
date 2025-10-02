@@ -1,0 +1,38 @@
+﻿@model List<LibraryMvc.Models.Book>
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h1>Books Library</h1>
+
+<form method="get" class="mb-3">
+    <input type="text" name="title" placeholder="Title" />
+    <input type="text" name="author" placeholder="Author" />
+    <input type="number" name="year" placeholder="Year" />
+    <button type="submit">Search</button>
+    <a href="@Url.Action("Add")">Add New Book</a>
+</form>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Year</th>
+        <th>Locked</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var book in Model)
+    {
+        <tr>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+            <td>@book.Year</td>
+            <td>@(book.IsLocked ? "Yes" : "No")</td>
+            <td>
+                <a href="@Url.Action("Edit", new { id = book.Id })">Edit</a> |
+                <a href="@Url.Action("Delete", new { id = book.Id })">Delete</a> |
+                <a href="@Url.Action("History", new { id = book.Id })">History</a>
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,25 @@
+﻿@model List<LibraryMvc.Models.BookHistory>
+@{
+    ViewData["Title"] = "Book History";
+    var bookId = ViewBag.BookId;
+}
+
+<h1>History for Book #@bookId</h1>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Action</th>
+        <th>Changes</th>
+        <th>Changed At (UTC)</th>
+    </tr>
+    @foreach (var h in Model)
+    {
+        <tr>
+            <td>@h.Action</td>
+            <td>@h.Changes</td>
+            <td>@h.ChangedAt</td>
+        </tr>
+    }
+</table>
+
+<a href="@Url.Action("Index")">Back to list</a>

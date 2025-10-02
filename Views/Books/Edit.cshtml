@@ -1,0 +1,24 @@
+﻿@model LibraryMvc.Models.Book
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<h1>Edit Book</h1>
+
+@if (TempData["Error"] != null)
+{
+    <p style="color:red">@TempData["Error"]</p>
+}
+
+<form method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <label>Title:</label><br />
+    <input type="text" name="title" value="@Model.Title" required /><br />
+    <label>Author:</label><br />
+    <input type="text" name="author" value="@Model.Author" required /><br />
+    <label>Year:</label><br />
+    <input type="number" name="year" value="@Model.Year" required /><br /><br />
+    <button type="submit">Save</button>
+</form>
+
+<a href="@Url.Action("Index")">Back to list</a>
